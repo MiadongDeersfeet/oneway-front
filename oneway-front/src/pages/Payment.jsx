@@ -4,10 +4,12 @@ import Section from "../components/common/Section";
 import Button from "../components/common/Button";
 import { AuthContext } from "../context/AuthContext";
 import { PaymentContext } from "../context/PaymentContext";
+import { useNavigate } from "react-router-dom";
 
 const Payment = () => {
   const { auth } = useContext(AuthContext);
   const { payment, setPayment } = useContext(PaymentContext);
+  const navigate = useNavigate();
 
   const requireLogin = () => {
     if (!auth) {
@@ -19,17 +21,25 @@ const Payment = () => {
 
   const selectProvider = (provider) => {
     if (!requireLogin()) return;
-    setPayment((prev) => ({ ...prev, provider, status: "READY", itemName: "관광지 이용권", amount: 15000 }));
+    setPayment((prev) => ({
+      ...prev,
+      provider,
+      status: "READY",
+      itemName: "관광지 이용권",
+      amount: 15000,
+    }));
   };
 
+  // ✅ 하나만 유지
   const startPayment = () => {
     if (!requireLogin()) return;
     if (!payment.provider) {
       alert("결제 수단을 선택해주세요.");
       return;
     }
-    // 실제 결제 연동은 다음 단계(토스/카카오 SDK + 서버 승인)
-    alert(`(데모) ${payment.provider}로 결제를 시작합니다. 금액: ${payment.amount}원`);
+
+    // 결제 페이지로 이동
+    navigate("/checkout");
   };
 
   return (
@@ -49,7 +59,8 @@ const Payment = () => {
         </div>
 
         <div style={{ marginTop: 18, fontSize: 14, color: "#717171" }}>
-          선택된 수단: <b>{payment.provider ?? "없음"}</b> / 상태: <b>{payment.status}</b>
+          선택된 수단: <b>{payment.provider ?? "없음"}</b> / 상태:{" "}
+          <b>{payment.status}</b>
         </div>
       </Container>
     </Section>
