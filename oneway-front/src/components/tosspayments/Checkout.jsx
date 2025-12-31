@@ -1,8 +1,12 @@
 import { loadTossPayments, ANONYMOUS } from "@tosspayments/tosspayments-sdk";
 import { useEffect, useState } from "react";
+import { useContext } from "react";
+import { AuthContext } from "../../context/AuthContext";
 
-const clientKey = "test_gck_docs_Ovk5rk1EwkEbP0W43n07xlzm";
-const customerKey = "aAk5YPJeFhAWaXVulRg3a";
+const { auth } = useContext(AuthContext);
+
+const clientKey = "test_ck_Z1aOwX7K8mWPvJGwMyLaVyQxzvNP";
+const customerKey = auth?.userId ?? ANONYMOUS;
 
 export function CheckoutPage() {
 const [amount, setAmount] = useState({
